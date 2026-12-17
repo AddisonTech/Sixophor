@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import SectionHeading from "./SectionHeading";
 
 const projects = [
   {
     name: "Power Dashboard",
+    slug: "power-dashboard",
     tag: "Electrical monitoring",
     copy: "Trace a power feed, inspect alarms, and review demand over time. This interactive sample uses simulated readings. The full project includes Modbus data collection and one-line diagrams.",
     url: "https://github.com/AddisonTech/power-dashboard",
@@ -14,6 +16,7 @@ const projects = [
   },
   {
     name: "Hyperbolic",
+    slug: "hyperbolic",
     tag: "Controls research",
     copy: "Trip a chiller in a simulated data hall, then replay a recorded control experiment. Compare rack temperatures and energy use against a fixed setpoint.",
     url: "https://addisontech.github.io/Hyperbolic/hall/",
@@ -21,6 +24,7 @@ const projects = [
   },
   {
     name: "Chalk",
+    slug: "chalk",
     tag: "Football analytics",
     copy: "A football intelligence platform for coaches. Explore film analysis, recruiting evaluation and game planning in one interface.",
     url: "https://chalk-sable.vercel.app",
@@ -28,6 +32,7 @@ const projects = [
   },
   {
     name: "Smith_Agentic",
+    slug: "smith-agentic",
     tag: "Workflow automation",
     copy: "Configure a team of software agents, assign roles and inspect the workflow in a demo workspace.",
     url: "https://addisontech.github.io/Smith_Agentic_UI/",
@@ -35,9 +40,10 @@ const projects = [
   },
   {
     name: "Resume Coach",
+    slug: "resume-coach",
     tag: "Writing tools",
     copy: "Edit a résumé bullet and watch the score change as you add an action, a measurement or a specific outcome.",
-    url: "https://addisontech.github.io/demos/resume-builder.html",
+    url: "https://addisontech.github.io/resume-portfolio-builder/",
     image: "resume-coach",
   },
 ];
@@ -194,18 +200,16 @@ export default function Labs() {
             <a href={item.url} target="_blank" rel="noopener noreferrer">
               {item.action ?? "Try the demo"} ↗
             </a>
-            {index === 0 && (
-              <a
-                href="https://addisontech.github.io/case-studies/power-dashboard.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Case study ↗
-              </a>
-            )}
+            <Link href={"/labs/" + item.slug}>Read the case study →</Link>
           </div>
         </div>
       </div>
+      <Link
+        href="/resources#labs"
+        className="mt-5 inline-block text-sm font-semibold text-accent"
+      >
+        Browse all five case studies →
+      </Link>
     </section>
   );
 }

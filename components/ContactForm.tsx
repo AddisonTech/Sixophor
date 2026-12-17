@@ -123,6 +123,7 @@ export default function ContactForm({
               {service.title}
             </option>
           ))}
+          <option>Custom software</option>
           <option>Workflow automation</option>
           <option value="Something else">Something else</option>
         </select>

@@ -65,13 +65,17 @@ export default function Planner({
     .filter(Boolean)
     .join("\n");
   const type =
-    kind === "automation"
-      ? "Workflow automation"
-      : kind === "dashboard"
-        ? "Dashboards and data visualization"
-        : kind === "ui"
-          ? "Front end and UI builds"
-          : "Portfolios and small business websites";
+    kind === "software"
+      ? "Custom software"
+      : kind === "ai"
+        ? "AI feature integration"
+        : kind === "automation"
+          ? "Workflow automation"
+          : kind === "dashboard"
+            ? "Dashboards and data visualization"
+            : kind === "ui"
+              ? "Front end and UI builds"
+              : "Portfolios and small business websites";
   const [draft, setDraft] = useState<{ brief: string; type: string } | null>(
     null,
   );

@@ -27,6 +27,20 @@ export const plans = {
     range: "From $600",
     features: ["Contact form", "Service pages", "Photo gallery"],
   },
+  software: {
+    label: "Custom software",
+    demo: "",
+    color: "",
+    range: "Custom quote",
+    features: ["Internal tools", "Client portal", "Approval workflow"],
+  },
+  ai: {
+    label: "AI integration",
+    demo: "",
+    color: "",
+    range: "Custom quote",
+    features: ["Document search", "Drafts", "Human review"],
+  },
   ui: {
     label: "Front end and UI",
     demo: "",

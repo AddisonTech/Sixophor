@@ -5,9 +5,15 @@ import Planner from "./Planner";
 import { plans, type Plan } from "@/lib/plans";
 
 export const metadata = {
-  title: "Project planner | Sixophor Software",
+  title: "Website Cost & Automation ROI Calculator | Sixophor",
+  openGraph: {
+    title: "Sixophor Project Planner",
+    description:
+      "Estimate a website budget, calculate automation payback and save your brief.",
+    url: "/plan",
+  },
   description:
-    "Build a project brief, estimate website costs and explore time saved by automation.",
+    "Estimate your website budget or calculate automation payback based on labor, hours saved and upkeep. Download a free project brief.",
   alternates: { canonical: "/plan" },
 };
 export default async function PlanPage({

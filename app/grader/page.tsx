@@ -9,12 +9,12 @@ import WebsiteGrader from "@/components/WebsiteGrader";
 export const metadata: Metadata = {
   title: "Free Website Grader | Sixophor Software",
   description:
-    "Grade your website in seconds. A free instant report card on speed, mobile, accessibility, and SEO, no email required. Built by Sixophor Software in Upstate SC.",
+    "Check mobile performance, accessibility, best practices and SEO. Get practical recommendations from a Lighthouse report without providing an email address.",
   alternates: { canonical: "/grader" },
   openGraph: {
     title: "Free Website Grader | Sixophor Software",
     description:
-      "Grade your website in seconds. A free instant report card on speed, mobile, accessibility, and SEO.",
+      "Test mobile speed, accessibility and SEO with a free Lighthouse report.",
     url: "/grader",
   },
 };
@@ -34,6 +34,7 @@ export default function GraderPage() {
       <main className="flex-1 overflow-x-clip">
         <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
           <SectionHeading
+            as="h1"
             eyebrow="// free tool"
             title="How does your website score?"
             lead="Enter your address and get an instant report card on speed, mobile experience, and SEO. It runs Google's own Lighthouse test, the same one the pros use."

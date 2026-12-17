@@ -15,6 +15,9 @@ export default function Footer() {
           <Wordmark size="xl" />
           <div className="mt-5 flex flex-wrap gap-4 text-sm text-muted">
             <Link href="/#process">Process</Link>
+            <Link href="/resources" prefetch={false}>
+              Services &amp; guides
+            </Link>
             <Link href="/plan">Project planner</Link>
             <Link href="/portal">Client portal</Link>
           </div>

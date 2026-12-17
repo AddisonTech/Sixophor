@@ -58,11 +58,12 @@ function buildNodes(): Node[] {
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#fff";
     ctx.fillText(digit, 0, SIZE / 2);
-    const pixels = ctx.getImageData(0, 0, SIZE, SIZE).data;
+    const width = Math.ceil(widths[i]);
+    const pixels = ctx.getImageData(0, 0, width, SIZE).data;
 
     for (let y = 0; y < SIZE; y += SAMPLE_STEP) {
-      for (let x = 0; x < Math.ceil(widths[i]); x += SAMPLE_STEP) {
-        if (pixels[(y * SIZE + x) * 4 + 3] > 128) {
+      for (let x = 0; x < width; x += SAMPLE_STEP) {
+        if (pixels[(y * width + x) * 4 + 3] > 128) {
           nodes.push({
             baseX: xCursor + x * scale,
             baseY: SIZE / 2 + (y - SIZE / 2) * scale,
@@ -189,13 +190,23 @@ export default function Hero604() {
 
       for (const l of links) {
         const boost = Math.max(l.a.pulseAmt, l.b.pulseAmt);
-        const lineGrad = ctx!.createLinearGradient(l.a.x, l.a.y, l.b.x, l.b.y);
-        lineGrad.addColorStop(0, rgba(l.a.color, 0.1 + boost * 0.3));
-        lineGrad.addColorStop(1, rgba(l.b.color, 0.1 + boost * 0.3));
+        const opacity = 0.1 + boost * 0.3;
+        let stroke: string | CanvasGradient = rgba(l.a.color, opacity);
+        if (l.a.color !== l.b.color) {
+          const gradient = ctx!.createLinearGradient(
+            l.a.x,
+            l.a.y,
+            l.b.x,
+            l.b.y,
+          );
+          gradient.addColorStop(0, stroke);
+          gradient.addColorStop(1, rgba(l.b.color, opacity));
+          stroke = gradient;
+        }
         ctx!.beginPath();
         ctx!.moveTo(l.a.x, l.a.y);
         ctx!.lineTo(l.b.x, l.b.y);
-        ctx!.strokeStyle = lineGrad;
+        ctx!.strokeStyle = stroke;
         ctx!.lineWidth = 0.6 + boost * 0.6;
         ctx!.stroke();
 

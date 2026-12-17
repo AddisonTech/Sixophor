@@ -21,7 +21,17 @@ import {
 const structuredData = [
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    alternateName: "Sixophor",
+    url: SITE_URL,
+    publisher: { "@id": SITE_URL + "/#studio" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": SITE_URL + "/#studio",
+    alternateName: "Sixophor",
     name: SITE_NAME,
     url: SITE_URL,
     email: CONTACT_EMAIL,
@@ -32,8 +42,13 @@ const structuredData = [
     founder: {
       "@type": "Person",
       name: "Addison Smith",
+      url: SITE_URL + "/#about",
+      sameAs: [
+        "https://github.com/AddisonTech",
+        "https://addisontech.github.io/",
+        "https://www.linkedin.com/in/addison-smith-tech/",
+      ],
     },
-    priceRange: "$600+",
   },
   {
     "@context": "https://schema.org",

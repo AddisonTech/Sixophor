@@ -14,14 +14,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const description = `${SITE_NAME} is a small software design studio in ${SERVICE_AREA} building websites, front ends, dashboards, and AI features for small businesses and independent professionals. Remote friendly.`;
+const title = "Web Design & Custom Software in Upstate SC | Sixophor";
+const description = `Sixophor builds websites, operations dashboards and workflow automation for businesses in ${SERVICE_AREA} and beyond. Try a demo or plan your project.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `${SITE_NAME} | Custom software and web design`,
+  title,
   description,
   openGraph: {
-    title: `${SITE_NAME} | Custom software and web design`,
+    title,
     description,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | Custom software and web design`,
+    title,
     description,
   },
   alternates: {

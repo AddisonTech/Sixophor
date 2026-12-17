@@ -33,7 +33,7 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
           <div className="grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2">
             <div className="flex flex-col items-start gap-6">
               <p className="font-mono text-sm text-accent/80">
-                {industry.eyebrow}
+                {industry.eyebrow} · Upstate South Carolina
               </p>
               <h1 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
                 {industry.headline}{" "}
@@ -202,6 +202,18 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
           </div>
         </section>
 
+        <div className="mx-auto flex max-w-6xl flex-wrap gap-5 px-5 pt-10 text-sm font-semibold text-accent">
+          <Link href="/guides/website-cost">Compare website costs →</Link>
+          {industry.slug === "contractors" ? (
+            <Link href="/services/anderson-sc-web-design">
+              Anderson contractor websites →
+            </Link>
+          ) : (
+            <Link href="/services/greenville-sc-web-design">
+              Greenville web design →
+            </Link>
+          )}
+        </div>
         {/* Contact */}
         <section
           id="contact"

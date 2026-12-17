@@ -35,7 +35,7 @@ export default function Services() {
       <SectionHeading
         eyebrow="// services"
         title="Services"
-        lead="Seven things I do well. If your project spans more than one, we scope it as a single job."
+        lead="Web design and custom software for Upstate South Carolina and remote teams. If your project spans multiple services, we scope it as a single job."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -130,6 +130,20 @@ export default function Services() {
           </a>
         </GlowCard>
       </div>
+      <nav
+        aria-label="Service details"
+        className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-accent"
+      >
+        <Link href="/services/greenville-sc-web-design">
+          Greenville web design
+        </Link>
+        <Link href="/services/anderson-sc-web-design">
+          Anderson contractor websites
+        </Link>
+        <Link href="/services/custom-software">Custom software</Link>
+        <Link href="/services/workflow-automation">Workflow automation</Link>
+        <Link href="/resources">All services and guides →</Link>
+      </nav>
     </section>
   );
 }
