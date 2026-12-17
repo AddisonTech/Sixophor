@@ -31,10 +31,17 @@ export default function About() {
               again. That’s how I learned to solve problems.
             </p>
             <p>
-              I’m Addison Smith. I lead controls work at STACK Infrastructure.
-              On the factory floor at Daedalus Industrial I learned how much
-              depends on testing a system and leaving clear instructions for the
-              next person. I bring those habits to every Sixophor project.
+              I’m Addison Smith, founder of Sixophor Software and a Controls
+              Manager at STACK Infrastructure. Before joining STACK, I built and
+              tested automation systems at Daedalus Industrial and developed
+              software at Mantis Innovation to help data center operators
+              monitor their electrical systems.
+            </p>
+            <p>
+              That experience shapes how I build software at Sixophor. I start
+              by learning how your team works, test the software against your
+              day-to-day tasks, and provide clear documentation so you can use
+              and maintain it after launch.
             </p>
             <p>
               My wife Karrie directs marketing, and I design and build the
