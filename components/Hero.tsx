@@ -3,47 +3,48 @@ import BookCallButton from "./BookCallButton";
 
 export default function Hero() {
   return (
-    <section id="top" className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-      <div className="flex items-center justify-between gap-8 py-24 sm:py-32 lg:py-36">
-        <div className="flex flex-col items-start gap-6">
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Custom software and web design for small businesses and independent
-            professionals who need it <span className="text-accent">built right.</span>
-          </h1>
-          <p className="max-w-2xl text-lg text-muted sm:text-xl">
-            Sixophor Software is a small design and development studio.
-            Everything built carefully and handed off clean.
-          </p>
-          <div className="mt-2 flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#contact"
-                className="inline-flex min-h-12 items-center rounded-md bg-accent px-8 text-base font-semibold text-ink transition-opacity hover:opacity-85"
-              >
-                Start a Project
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex min-h-12 items-center rounded-md border border-edge px-8 text-base font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
-              >
-                Ask a question
-              </a>
-              <BookCallButton
-                label="Book a call"
-                className="inline-flex min-h-12 items-center rounded-md border border-edge px-8 text-base font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
-              />
-            </div>
-            <p className="text-sm text-muted">
-              Free scoping call, no obligation, reply within one business day.
-            </p>
-          </div>
+    <section
+      id="top"
+      className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.35fr_1fr] lg:py-24"
+    >
+      <div>
+        <p className="kicker">Family-run studio · Upstate South Carolina</p>
+        <h1 className="my-6 text-[clamp(2.65rem,5.35vw,4.75rem)] leading-[1.03] font-bold tracking-[-0.055em] text-balance">
+          Software that works{" "}
+          <span className="text-accent">as hard as you do.</span>
+        </h1>
+        <p className="max-w-lg text-lg leading-relaxed text-muted">
+          We build websites that bring in work, dashboards that show where it
+          stands, and tools that take repetitive tasks off your plate.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a className="studio-primary" href="#contact">
+            Start a Project
+          </a>
+          <a className="studio-outline" href="#work">
+            Explore Our Work
+          </a>
+          <BookCallButton
+            label="Book a call"
+            className="px-2 py-3 text-sm font-semibold hover:text-accent"
+          />
         </div>
-        {/* Canvas hidden below lg. At xl+ it shifts right to sit about midway
-            between the content-grid edge and the viewport edge. */}
-        <div className="hidden shrink-0 lg:block xl:translate-x-[calc(25vw-311px)]">
+        <p className="mt-4 text-sm text-muted">
+          Free first call. We reply within one business day.
+        </p>
+      </div>
+      <a
+        href="#about"
+        className="group relative mx-auto flex w-full max-w-[28rem] flex-col items-center"
+        aria-label="Why 604? Read our story"
+      >
+        <div className="pointer-events-none flex aspect-[2/1] w-full items-center overflow-hidden">
           <Hero604 />
         </div>
-      </div>
+        <span className="mt-3 font-mono text-xs text-muted group-hover:text-accent">
+          604 &nbsp; / &nbsp; Where our name came from ↘
+        </span>
+      </a>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SectionHeading from "./SectionHeading";
 import GlowCard from "./GlowCard";
 import ExampleButton from "./ExampleButton";
@@ -12,14 +13,25 @@ import {
   IconDash,
 } from "./icons";
 
-const icons = [IconSite, IconUI, IconAI, IconBrand, IconSEO, IconHost, IconDash];
+const icons = [
+  IconSite,
+  IconUI,
+  IconAI,
+  IconBrand,
+  IconSEO,
+  IconHost,
+  IconDash,
+];
 
 export default function Services() {
   const [featured, ...rest] = services;
   const [FeaturedIcon, ...restIcons] = icons;
 
   return (
-    <section id="services" className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+    <section
+      id="services"
+      className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
+    >
       <SectionHeading
         eyebrow="// services"
         title="Services"
@@ -41,6 +53,9 @@ export default function Services() {
           <p className="mt-4 text-lg font-bold text-accent">
             {featured.pricing}
           </p>
+          <Link href="/plan" className="mt-3 text-sm font-semibold text-accent">
+            Estimate a project →
+          </Link>
           {featured.example && (
             <ExampleButton
               src={featured.example.src}
@@ -73,6 +88,14 @@ export default function Services() {
                   {service.pricingNote}
                 </p>
               )}
+              {service.title === "Dashboards and data visualization" && (
+                <a
+                  href="#labs"
+                  className="mt-3 text-sm font-semibold text-accent"
+                >
+                  Explore Sixophor Labs ↑
+                </a>
+              )}
               {service.example && (
                 <ExampleButton
                   src={service.example.src}
@@ -88,7 +111,10 @@ export default function Services() {
         })}
 
         <GlowCard className="rounded-lg border border-accent/40 bg-accent/5 sm:col-span-2 lg:col-span-1">
-          <a href="#contact" className="flex h-full flex-col justify-center p-6">
+          <a
+            href="#contact"
+            className="flex h-full flex-col justify-center p-6"
+          >
             <p className="text-sm font-semibold uppercase tracking-wide text-accent">
               Founding clients
             </p>

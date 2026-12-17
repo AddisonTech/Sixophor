@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { recommendations, type Audit } from "@/lib/recommendations";
 import { useState } from "react";
 import BookCallButton from "./BookCallButton";
 
@@ -11,6 +13,7 @@ type Scores = {
 };
 
 type Result = {
+  tips: string[];
   scores: Scores;
   screenshot?: string;
   metrics: { label: string; value: string }[];
@@ -21,7 +24,7 @@ type PsiResponse = {
   error?: { message?: string };
   lighthouseResult?: {
     categories?: Record<string, { score?: number | null }>;
-    audits?: Record<string, { displayValue?: string; details?: { data?: string } }>;
+    audits?: Record<string, Audit>;
     finalDisplayedUrl?: string;
   };
 };
@@ -41,7 +44,14 @@ function ScoreRing({ label, score }: { label: string; score: number }) {
     <div className="flex flex-col items-center gap-3">
       <div className="relative h-28 w-28">
         <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-          <circle cx="50" cy="50" r={R} fill="none" stroke="var(--color-edge)" strokeWidth="8" />
+          <circle
+            cx="50"
+            cy="50"
+            r={R}
+            fill="none"
+            stroke="var(--color-edge)"
+            strokeWidth="8"
+          />
           <circle
             cx="50"
             cy="50"
@@ -80,7 +90,15 @@ export default function WebsiteGrader() {
     if (!target) return;
     if (!/^https?:\/\//i.test(target)) target = "https://" + target;
     try {
-      new URL(target);
+      const address = new URL(target);
+      if (
+        address.username ||
+        address.password ||
+        !address.hostname.includes(".")
+      )
+        throw new Error();
+      address.hash = "";
+      target = address.href;
     } catch {
       setError("That does not look like a valid web address.");
       setStatus("error");
@@ -110,7 +128,9 @@ export default function WebsiteGrader() {
         if (
           attempt === 0 &&
           data.error &&
-          /something went wrong|internal error|please try|unable to process/i.test(m)
+          /something went wrong|internal error|please try|unable to process/i.test(
+            m,
+          )
         ) {
           continue;
         }
@@ -123,7 +143,8 @@ export default function WebsiteGrader() {
         setError(
           /quota/i.test(raw)
             ? "The grader is briefly over its limit. Please try again in a minute."
-            : raw || "Could not analyze that site. Double-check the address and try again.",
+            : raw ||
+                "Could not analyze that site. Double-check the address and try again.",
         );
         setStatus("error");
         return;
@@ -131,11 +152,22 @@ export default function WebsiteGrader() {
 
       const lr = data.lighthouseResult;
       if (!lr || !lr.categories) {
-        setError("Could not analyze that site. Check the address and try again.");
+        setError(
+          "Could not analyze that site. Check the address and try again.",
+        );
         setStatus("error");
         return;
       }
       const cat = lr.categories;
+      if (
+        ["performance", "seo", "best-practices", "accessibility"].some(
+          (key) => typeof cat[key]?.score !== "number",
+        )
+      ) {
+        setStatus("error");
+        setError("Google returned an incomplete report. Please try again.");
+        return;
+      }
       const scores: Scores = {
         performance: Math.round((cat.performance?.score ?? 0) * 100),
         accessibility: Math.round((cat.accessibility?.score ?? 0) * 100),
@@ -145,15 +177,44 @@ export default function WebsiteGrader() {
       const screenshot = lr.audits?.["final-screenshot"]?.details?.data;
       const metrics = (
         [
-          ["Largest Contentful Paint", lr.audits?.["largest-contentful-paint"]?.displayValue],
-          ["First Contentful Paint", lr.audits?.["first-contentful-paint"]?.displayValue],
-          ["Total Blocking Time", lr.audits?.["total-blocking-time"]?.displayValue],
+          [
+            "Largest Contentful Paint",
+            lr.audits?.["largest-contentful-paint"]?.displayValue,
+          ],
+          [
+            "First Contentful Paint",
+            lr.audits?.["first-contentful-paint"]?.displayValue,
+          ],
+          [
+            "Total Blocking Time",
+            lr.audits?.["total-blocking-time"]?.displayValue,
+          ],
         ] as [string, string | undefined][]
       )
         .filter(([, v]) => Boolean(v))
         .map(([label, value]) => ({ label, value: value as string }));
 
+      const tips = recommendations(lr.audits ?? {});
+      if (!tips.length) {
+        if (scores.performance < 90)
+          tips.push(
+            "Check the largest images and scripts on a phone connection.",
+          );
+        if (scores.accessibility < 90)
+          tips.push(
+            "Try keyboard navigation and check form labels and color contrast.",
+          );
+        if (scores.seo < 90)
+          tips.push(
+            "Review page titles, link descriptions and indexing settings.",
+          );
+        if (scores.bestPractices < 90)
+          tips.push(
+            "Check browser errors, outdated libraries and insecure resources.",
+          );
+      }
       setResult({
+        tips,
         scores,
         screenshot,
         metrics,
@@ -215,13 +276,19 @@ export default function WebsiteGrader() {
         <div className="mt-10" role="status">
           <p className="text-sm text-muted">
             Report card for{" "}
-            <span className="text-fg">{result.finalUrl}</span>
+            <span className="text-fg wrap-anywhere">{result.finalUrl}</span>
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
             <ScoreRing label="Performance" score={result.scores.performance} />
-            <ScoreRing label="Accessibility" score={result.scores.accessibility} />
-            <ScoreRing label="Best Practices" score={result.scores.bestPractices} />
+            <ScoreRing
+              label="Accessibility"
+              score={result.scores.accessibility}
+            />
+            <ScoreRing
+              label="Best Practices"
+              score={result.scores.bestPractices}
+            />
             <ScoreRing label="SEO" score={result.scores.seo} />
           </div>
           <p className="mt-4 text-xs text-muted">
@@ -255,24 +322,36 @@ export default function WebsiteGrader() {
 
           <div className="mt-10 rounded-lg border border-accent/40 bg-panel p-6">
             <h3 className="text-lg font-semibold">
-              Want these scores in the green?
+              {Object.values(result.scores).every((s) => s >= 90)
+                ? "All four scores are in the green."
+                : "What to improve first"}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Whatever the numbers say, all of it is fixable. I build fast,
-              clean sites that score like they should, and get people to
-              contact you. Let&apos;s talk about yours.
+            {result.tips.length ? (
+              <ul className="my-4 list-disc space-y-2 pl-5 text-sm text-muted">
+                {result.tips.slice(0, 3).map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-muted">
+                Your next test is a customer task. On a phone, time how quickly
+                someone can find a service and request a quote.
+              </p>
+            )}
+            <p className="mt-3 text-xs text-muted">
+              One mobile Lighthouse run. Scores can vary between tests.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <BookCallButton
                 label="Book a free call"
                 className="inline-flex min-h-11 items-center rounded-md bg-accent px-6 text-sm font-semibold text-ink transition-opacity hover:opacity-85"
               />
-              <a
-                href="/"
+              <Link
+                href="/#work"
                 className="inline-flex min-h-11 items-center rounded-md border border-edge px-6 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
               >
                 See my work
-              </a>
+              </Link>
             </div>
           </div>
         </div>

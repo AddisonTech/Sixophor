@@ -1,6 +1,6 @@
 export const SITE_NAME = "Sixophor Software";
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sixophor.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sixophor.com";
 export const SERVICE_AREA = "Upstate South Carolina";
 export const CONTACT_EMAIL = "addison@sixophor.com";
 // Where the contact form delivers. Resend's free tier only delivers to the

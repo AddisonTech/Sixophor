@@ -9,7 +9,13 @@ type Status = "idle" | "sending" | "sent" | "fallback" | "error";
 const inputClass =
   "w-full rounded-md border border-edge bg-panel px-4 py-3 text-base text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none";
 
-export default function ContactForm() {
+export default function ContactForm({
+  brief = "",
+  projectType = "",
+}: {
+  brief?: string;
+  projectType?: string;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [fallbackHref, setFallbackHref] = useState(`mailto:${CONTACT_EMAIL}`);
 
@@ -32,7 +38,9 @@ export default function ContactForm() {
     const mailBody = encodeURIComponent(
       `Name: ${payload.name}\nEmail: ${payload.email}\nProject type: ${payload.projectType}\n\n${payload.message}`,
     );
-    setFallbackHref(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${mailBody}`);
+    setFallbackHref(
+      `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${mailBody}`,
+    );
 
     setStatus("sending");
     try {
@@ -55,18 +63,26 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-lg border border-accent/40 bg-panel p-8" role="status">
+      <div
+        className="rounded-lg border border-accent/40 bg-panel p-8"
+        role="status"
+      >
         <h3 className="text-lg font-semibold">Message sent.</h3>
         <p className="mt-2 text-muted">
-          Thanks for reaching out. I&apos;ll get back to you within one
-          business day.
+          Thanks for reaching out. I&apos;ll get back to you within one business
+          day.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form
+      method="post"
+      action="/api/contact"
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4"
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-2">
           <span className="text-sm font-medium">Name</span>
@@ -92,7 +108,13 @@ export default function ContactForm() {
 
       <label className="flex flex-col gap-2">
         <span className="text-sm font-medium">Project type</span>
-        <select name="projectType" required defaultValue="" className={inputClass}>
+        <select
+          key={projectType}
+          name="projectType"
+          required
+          defaultValue={projectType}
+          className={inputClass}
+        >
           <option value="" disabled>
             Select a project type
           </option>
@@ -101,6 +123,7 @@ export default function ContactForm() {
               {service.title}
             </option>
           ))}
+          <option>Workflow automation</option>
           <option value="Something else">Something else</option>
         </select>
       </label>
@@ -108,9 +131,12 @@ export default function ContactForm() {
       <label className="flex flex-col gap-2">
         <span className="text-sm font-medium">Message</span>
         <textarea
+          key={brief}
           name="message"
           required
-          rows={5}
+          rows={brief ? 9 : 5}
+          maxLength={5000}
+          defaultValue={brief}
           placeholder="What are you looking to build?"
           className={inputClass}
         />

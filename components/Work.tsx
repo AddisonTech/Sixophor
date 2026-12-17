@@ -2,33 +2,34 @@ import Image from "next/image";
 import Link from "next/link";
 import SectionHeading from "./SectionHeading";
 import GlowCard from "./GlowCard";
-import bistroShot from "@/public/work/bistro.png";
-import contractorShot from "@/public/work/contractor.png";
-import shopShot from "@/public/work/shop.png";
-import portfolioShot from "@/public/work/portfolio.png";
+import bistroShot from "@/public/work/bistro.webp";
+import contractorShot from "@/public/work/contractor.webp";
+import shopShot from "@/public/work/shop.webp";
 
 const demos = [
   {
     label: "Brightwater Bistro",
     kind: "Restaurant",
-    summary:
-      "Menu, hours, and reservations up front, with a warm look that matches the room. Built so the owner can update the menu without a developer.",
+    industry: "restaurants",
+    summary: "Browse a seasonal menu and reserve a table for Sunday brunch.",
     href: "/demos/bistro",
     image: bistroShot,
   },
   {
     label: "Ironwood Exteriors",
     kind: "Contractor / home services",
+    industry: "contractors",
     summary:
-      "A lead machine: services, trust signals, and a quote form the owner gets the same day. Every button pushes toward a call.",
+      "Compare a roof before and after the work, then price a project by size.",
     href: "/demos/contractor",
     image: contractorShot,
   },
   {
     label: "Juniper & Pine Goods",
     kind: "Small retail shop",
+    industry: "shops",
     summary:
-      "Featured products, store hours, and an email list for new arrivals. Light and friendly, like walking into the shop.",
+      "Explore the collection, pick a favorite and build a bag for pickup.",
     href: "/demos/shop",
     image: shopShot,
   },
@@ -40,17 +41,17 @@ export default function Work() {
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
         <SectionHeading
           eyebrow="// work"
-          title="Work"
-          lead="Three demo builds, one for each kind of business I work with most. Click through and poke around; every page is live. Client case studies land here as projects wrap up."
+          title="Try a website built for your trade"
+          lead="Explore a working demo, try your logo and colors, or check typical pricing for your industry."
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {demos.map((demo) => (
             <GlowCard
               key={demo.label}
-              className="overflow-hidden rounded-lg border border-edge bg-panel"
+              className="flex flex-col overflow-hidden rounded-lg border border-edge bg-panel"
             >
-              <Link href={demo.href} className="group flex h-full flex-col">
+              <Link href={demo.href} className="group flex flex-1 flex-col">
                 <div className="overflow-hidden border-b border-edge">
                   <Image
                     src={demo.image}
@@ -73,43 +74,22 @@ export default function Work() {
                   </span>
                 </div>
               </Link>
+              <Link
+                href={"/" + demo.industry}
+                className="mx-6 border-t border-edge py-4 text-sm font-medium text-muted hover:text-accent"
+              >
+                {demo.kind.split(" /")[0]} pricing &amp; details →
+              </Link>
             </GlowCard>
           ))}
         </div>
 
-        <GlowCard className="mt-6 overflow-hidden rounded-lg border border-edge bg-panel">
-          <a
-            href="https://addisontech.github.io"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group grid md:grid-cols-2"
-          >
-            <div className="overflow-hidden border-b border-edge md:border-b-0 md:border-r">
-              <Image
-                src={portfolioShot}
-                alt="Screenshot of Addison's live portfolio site"
-                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                sizes="(min-width: 768px) 50vw, 100vw"
-                placeholder="blur"
-              />
-            </div>
-            <div className="flex flex-col justify-center p-6 sm:p-8">
-              <span className="text-xs font-medium uppercase tracking-wide text-accent">
-                And one that&apos;s real · Live site
-              </span>
-              <h3 className="mt-2 text-xl font-semibold">My own portfolio</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                The site I built for myself, live right now. Animated canvas
-                work, fast load times, and the same design discipline this page
-                is built with. Everything Sixophor sells, I use on my own name
-                first.
-              </p>
-              <span className="mt-4 text-sm font-semibold text-accent">
-                Visit addisontech.github.io →
-              </span>
-            </div>
-          </a>
-        </GlowCard>
+        <a
+          href="https://addisontech.github.io"
+          className="mt-6 inline-block text-sm text-muted hover:text-accent"
+        >
+          More projects on Addison’s portfolio ↗
+        </a>
       </div>
     </section>
   );

@@ -31,7 +31,7 @@ export default function Newsletter() {
       />
       <button
         type="submit"
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#23372b] px-7 font-semibold text-[#eef1ea] transition-opacity hover:opacity-90"
+        className="inline-flex min-h-12 items-center justify-center rounded-full demo-action px-7 font-semibold transition-opacity hover:opacity-90"
       >
         Keep me posted
       </button>

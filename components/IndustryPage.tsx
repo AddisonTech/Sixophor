@@ -32,7 +32,9 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
         <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2">
             <div className="flex flex-col items-start gap-6">
-              <p className="font-mono text-sm text-accent/80">{industry.eyebrow}</p>
+              <p className="font-mono text-sm text-accent/80">
+                {industry.eyebrow}
+              </p>
               <h1 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
                 {industry.headline}{" "}
                 <span className="text-accent">{industry.headlineAccent}</span>
@@ -90,7 +92,9 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
                   className="rounded-lg border border-edge bg-panel p-6"
                 >
                   <h3 className="text-lg font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {p.body}
+                  </p>
                 </GlowCard>
               ))}
             </div>
@@ -119,7 +123,9 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
                 <span className="text-xs font-medium uppercase tracking-wide text-accent">
                   Live demo
                 </span>
-                <h3 className="mt-2 text-xl font-semibold">{industry.demo.label}</h3>
+                <h3 className="mt-2 text-xl font-semibold">
+                  {industry.demo.label}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {industry.demo.blurb}
                 </p>
@@ -154,21 +160,41 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
               </GlowCard>
               <ul className="flex flex-col gap-3 text-sm text-muted">
                 <li className="flex items-start gap-2">
-                  <span className="mt-0.5 shrink-0 text-accent" aria-hidden="true">✓</span>
+                  <span
+                    className="mt-0.5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
                   You keep everything at handoff, including the code, accounts,
                   and domain.
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="mt-0.5 shrink-0 text-accent" aria-hidden="true">✓</span>
+                  <span
+                    className="mt-0.5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
                   50% to start, 50% at handoff. No surprise charges.
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="mt-0.5 shrink-0 text-accent" aria-hidden="true">✓</span>
+                  <span
+                    className="mt-0.5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
                   Revision checkpoints throughout, so nothing is final until you
                   sign off.
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="mt-0.5 shrink-0 text-accent" aria-hidden="true">✓</span>
+                  <span
+                    className="mt-0.5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
                   Fast, mobile-friendly, and built to show up on Google.
                 </li>
               </ul>
@@ -177,7 +203,10 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <section
+          id="contact"
+          className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24"
+        >
           <SectionHeading
             eyebrow="// contact"
             title="Start the conversation"
@@ -201,7 +230,12 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
                 />
               </div>
             </div>
-            <ContactForm />
+            <ContactForm
+              projectType="Portfolios and small business websites"
+              brief={
+                "I’m interested in a website like " + industry.demo.label + ". "
+              }
+            />
             <p className="mt-6 text-sm text-muted">
               Prefer email or a call? Reach me directly at{" "}
               <a

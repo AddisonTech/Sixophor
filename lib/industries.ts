@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
-import bistroShot from "@/public/work/bistro.png";
-import contractorShot from "@/public/work/contractor.png";
-import shopShot from "@/public/work/shop.png";
+import bistroShot from "@/public/work/bistro.webp";
+import contractorShot from "@/public/work/contractor.webp";
+import shopShot from "@/public/work/shop.webp";
 
 export type Industry = {
   slug: string;
@@ -72,7 +72,8 @@ export const industries: Record<string, Industry> = {
     label: "Contractors",
     noun: "business",
     eyebrow: "// for contractors and home services",
-    metaTitle: "Contractor & home services websites in Upstate SC | Sixophor Software",
+    metaTitle:
+      "Contractor & home services websites in Upstate SC | Sixophor Software",
     metaDescription:
       "Lead-focused websites for contractors and home services in Upstate South Carolina. Services, trust signals, and a quote form that reaches you the same day.",
     headline: "Websites for contractors and home services,",

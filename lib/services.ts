@@ -88,13 +88,5 @@ export const services: Service[] = [
     description:
       "Internal tools and dashboards that pull your data into one place and make it readable: sales, operations, equipment, whatever you track.",
     pricing: "Custom quote",
-    example: {
-      src: "/work/resume-coach.png",
-      alt: "Resume Coach live analyzer with scoring and preview",
-      caption: "Resume Coach — a live resume analyzer I built.",
-      liveUrl: "https://addisontech.github.io/demos/resume-builder.html",
-      width: 1280,
-      height: 900,
-    },
   },
 ];

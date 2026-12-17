@@ -7,7 +7,7 @@ import About from "@/components/About";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import Reveal from "@/components/Reveal";
+import Labs from "@/components/Labs";
 import GraderCallout from "@/components/GraderCallout";
 import { faqs } from "@/lib/faq";
 import {
@@ -56,27 +56,14 @@ export default function Home() {
       <Header />
       <main className="flex-1 overflow-x-clip">
         <Hero />
-        <Reveal>
-          <Services />
-        </Reveal>
-        <Reveal>
-          <GraderCallout />
-        </Reveal>
-        <Reveal>
-          <Work />
-        </Reveal>
-        <Reveal>
-          <Process />
-        </Reveal>
-        <Reveal>
-          <About />
-        </Reveal>
-        <Reveal>
-          <Faq />
-        </Reveal>
-        <Reveal>
-          <Contact />
-        </Reveal>
+        <Work />
+        <Labs />
+        <Services />
+        <GraderCallout />
+        <Process />
+        <About />
+        <Faq />
+        <Contact />
       </main>
       <Footer />
     </>

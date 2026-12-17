@@ -129,7 +129,10 @@ export default function Hero604() {
     if (nodes.length === 0) return;
 
     // Bounds of the "0" (cyan nodes) so a node can orbit it, echoing the logo.
-    let zMinX = Infinity, zMaxX = -Infinity, zMinY = Infinity, zMaxY = -Infinity;
+    let zMinX = Infinity,
+      zMaxX = -Infinity,
+      zMinY = Infinity,
+      zMaxY = -Infinity;
     for (const n of nodes) {
       if (n.color === CYAN) {
         zMinX = Math.min(zMinX, n.baseX);
@@ -154,8 +157,8 @@ export default function Hero604() {
       mx = e.clientX / window.innerWidth;
       my = e.clientY / window.innerHeight;
       const rect = canvas!.getBoundingClientRect();
-      localMX = e.clientX - rect.left;
-      localMY = e.clientY - rect.top;
+      localMX = ((e.clientX - rect.left) * SIZE) / rect.width;
+      localMY = ((e.clientY - rect.top) * SIZE) / rect.height;
     }
     document.addEventListener("mousemove", onMouseMove, { passive: true });
 
@@ -180,7 +183,8 @@ export default function Hero604() {
 
         const dHover = Math.hypot(n.x - localMX, n.y - localMY);
         if (dHover < 42) n.pulseAmt = Math.min(1, n.pulseAmt + dt * 6);
-        else if (n.pulseAmt > 0) n.pulseAmt = Math.max(0, n.pulseAmt - dt * 1.6);
+        else if (n.pulseAmt > 0)
+          n.pulseAmt = Math.max(0, n.pulseAmt - dt * 1.6);
       }
 
       for (const l of links) {
@@ -284,7 +288,7 @@ export default function Hero604() {
   return (
     <canvas
       ref={canvasRef}
-      style={{ width: SIZE, height: SIZE }}
+      className="aspect-square w-full shrink-0"
       aria-hidden="true"
     />
   );

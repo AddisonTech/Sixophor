@@ -18,7 +18,7 @@ html {
 }
 
 /* Keep anchored sections clear of the sticky header on jump */
-section[id] {
+[id] {
   scroll-margin-top: 5rem;
 }
 
@@ -163,5 +163,74 @@ body {
   .rail-progress,
   .rail-step {
     transition: none;
+  }
+}
+
+@layer components {
+  .kicker {
+    @apply font-mono text-xs tracking-[0.12em] uppercase text-accent;
+  }
+  .studio-primary,
+  .studio-outline {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50;
+  }
+  .studio-primary {
+    @apply border-accent bg-accent text-ink hover:bg-cyan-200;
+  }
+  .studio-outline {
+    @apply border-edge text-fg hover:border-accent;
+  }
+  .studio-outline[aria-pressed="true"] {
+    @apply border-accent bg-accent/10 text-accent;
+  }
+  .field {
+    @apply mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-edge bg-ink p-3 text-base text-fg;
+  }
+  .studio-panel {
+    @apply rounded-xl border border-edge bg-panel p-5 sm:p-8;
+  }
+  .studio-label {
+    @apply block min-w-0 text-sm font-medium text-muted;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  .demo-site {
+    padding-bottom: 5.5rem;
+    overflow-wrap: anywhere;
+  }
+  .demo-site :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  .demo-brand {
+    color: var(--brand);
+  }
+  .demo-action {
+    background-color: var(--brand);
+    color: var(--on-brand);
+  }
+  .demo-site input[type="range"] {
+    accent-color: var(--brand);
+  }
+  dialog {
+    margin: auto;
+    max-width: min(92vw, 32rem);
+    width: 100%;
+    max-height: 85dvh;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: #06090ec7;
+    backdrop-filter: blur(4px);
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

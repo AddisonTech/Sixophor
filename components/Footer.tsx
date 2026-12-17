@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Wordmark from "./Wordmark";
 import {
   CONTACT_EMAIL,
@@ -10,7 +11,14 @@ export default function Footer() {
   return (
     <footer className="border-t border-edge">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <Wordmark size="xl" />
+        <div>
+          <Wordmark size="xl" />
+          <div className="mt-5 flex flex-wrap gap-4 text-sm text-muted">
+            <Link href="/#process">Process</Link>
+            <Link href="/plan">Project planner</Link>
+            <Link href="/portal">Client portal</Link>
+          </div>
+        </div>
         <div className="flex flex-col gap-2 text-sm text-muted sm:items-end">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
